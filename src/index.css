@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm cream palette */
+  --color-cream: #fbf7ef;
+  --color-sand: #f3ecdd;
+  --color-paper: #fffdf8;
+  --color-ink: #2b2016;
+  --color-cocoa: #6b5a48;
+  --color-caramel: #b4572b;
+  --color-caramel-deep: #8c3f1d;
+  --color-apricot: #eba96f;
+  --color-sage: #707a5c;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Karla", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+::selection {
+  background: #8c3f1d;
+  color: #fbf7ef;
+}
+
+/* Subtle film grain over the whole page — premium tactile feel */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Marquee strip */
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Slow rotation for the hero stamp */
+.spin-slow {
+  animation: spin360 18s linear infinite;
+}
+@keyframes spin360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Nav link underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Form fields */
+.field {
+  @apply w-full rounded-xl border border-ink/15 bg-white/80 px-4 py-3 text-[15px] text-ink outline-none transition duration-200 placeholder:text-cocoa/60 focus:border-caramel focus:ring-4 focus:ring-caramel/15;
+}
+.field-label {
+  @apply mb-1.5 block text-[12px] font-bold uppercase tracking-[0.14em] text-cocoa;
+}
+
+/* Footer heading */
+.footer-h {
+  @apply mb-4 text-[11px] font-extrabold uppercase tracking-[0.28em] text-apricot;
+}
+
+/* Hide scrollbars on horizontal scrollers */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Thin elegant scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9ccb6;
+  border-radius: 999px;
+  border: 2px solid #fbf7ef;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee-track,
+  .spin-slow {
+    animation: none !important;
+  }
+}
